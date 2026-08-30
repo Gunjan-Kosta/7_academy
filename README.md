@@ -1,57 +1,61 @@
-# Dr. Vision AI | Diabetic Retinopathy Prediction
+# 7 Academy Coaching Institute Website
 
-![Dr Vision Mockup](https://img.shields.io/badge/Status-Live-success)
-![React](https://img.shields.io/badge/React-19.0-blue)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC)
-![Vite](https://img.shields.io/badge/Build-Vite-646CFF)
-
-**🌟 Designed and Developed by [Gunjan Kosta](https://github.com/Gunjan-Kosta)**
-
-**Dr. Vision AI** is an advanced, specialized medical dashboard built to analyze retinal images for Diabetic Retinopathy. By utilizing deep learning prediction engines alongside advanced visual feedback tools like Grad-CAM heatmaps, it assists Ophthalmologists in diagnosing patients quicker and more accurately. 
-
-🌐 **Live Demo:** [https://Gunjan-Kosta.github.io/dr-vision-ai/](https://Gunjan-Kosta.github.io/dr-vision-ai/)
-
----
+A modern, production-ready, fully responsive static website developed for **7 Academy**, a premier educational institute located in **Baloda Bazar, Chhattisgarh, India**, founded and directed by **Yogesh Kulhade**.
 
 ## 🚀 Key Features
 
-* **Advanced Retinal Analysis**: Upload clinical ocular scans to instantly generate a Diabetic Retinopathy Severity reading (None, Mild, Moderate, Severe, Proliferative).
-* **Grad-CAM Visualization**: Employs heatmaps to visually isolate anomalous anomalies such as microaneurysms and hemorrhages, validating the AI's predictions visually.
-* **Clinical Report Generation (PDF / Print)**: Intelligently formats highly-detailed medical diagnosis reports optimized explicitly for physical printouts and PDFs, omitting unneeded web logic.
-* **Prescription Engine**: Seamlessly converts diagnosis severities, custom precautions, and medication timelines into hospital-ready prescriptions.
-* **Dark Mode & Deep Glassmorphism**: Provides a premium, deep-space themed clinical UI. Specifically designed to lower optical fatigue during prolonged analysis sessions.
+1. **Light & Dark Theme Switch**: Full visual theme toggle integrated using CSS Variables and LocalStorage persistence.
+2. **Dynamic Notice Ticker**: High-visibility scrolling announcements banner at the top of all pages.
+3. **Typing Subheadings**: Responsive typing text animations on the Hero banner.
+4. **Animated Stat Counters**: Numerical counters running when scrolling into viewport (powered by `IntersectionObserver`).
+5. **Interactive Courses Grid**: Real-time search engine and tab category selector for course programs.
+6. **Masonry Photo Wall & Lightbox**: Dynamic gallery with native lightbox popup and Arrow Keys keyboard controls.
+7. **Stepped Timeline & Accordions**: Stepped timeline for admission steps and custom collapsible FAQ elements.
+8. **Validated Contact Form**: Full form submission check (Name, Indian phone format standard, Email, Course details) showing a custom success modal upon submission.
+9. **SEO Optimization**: Fully integrated Schema Markup, canonical references, Open Graph labels, sitemaps, and robots.txt.
+10. **Floating CTAs**: Persistent float shortcuts for direct WhatsApp, Phone call, and back-to-top scrolling.
 
 ## 🛠️ Technology Stack
 
-* **Frontend Framework**: React 19 / Vite
-* **Styling**: Tailwind CSS & Vanilla CSS specific overrides (Autofill normalization, Print layout adjustments)
-* **Animation Engine**: Framer Motion
-* **Iconography**: Lucide React
-* **Hosting / CI Pipeline**: GitHub Pages 
+* **Structure**: HTML5
+* **Styling**: Custom CSS3 (with CSS variables and animations)
+* **Logic**: Vanilla JavaScript ES6
+* **Typography**: Google Fonts (Poppins)
+* **Icons**: Font Awesome v6.4.0
+* **Animations**: AOS (Animate On Scroll) Library
 
-## 💻 Local Development
+## 📂 Project Structure
 
-If you'd like to run or test the UI/UX flows locally on your machine, follow these steps:
+```
+7-academy/
+│
+├── index.html          # Homepage
+├── about.html          # About page
+├── courses.html        # Filterable & searchable courses
+├── results.html        # Academic toppers and records
+├── gallery.html        # Lightbox masonry photo wall
+├── faculty.html        # Expert mentoring profiles
+├── contact.html        # Map details & validated inquiry form
+├── robots.txt          # SEO Crawl rules
+├── sitemap.xml         # XML Sitemap
+├── README.md           # Documentation
+│
+├── css/
+│   ├── style.css       # Core stylesheets & tokens
+│   └── responsive.css  # Mobile/tablet responsiveness
+│
+└── js/
+    └── main.js         # Core JS interactive scripts
+```
 
-1. **Clone the repository**
+## 💻 Local Testing & Setup
+
+To view and test the website locally:
+
+1. Clone or download the directory `7-academy/`.
+2. Launch a local web server inside the directory (e.g., using VS Code's "Live Server" extension, or command line tools).
+3. If python is installed, run:
    ```bash
-   git clone https://github.com/Gunjan-Kosta/dr-vision-ai.git
+   python -m http.server 8000
    ```
-
-2. **Navigate to the directory and install dependencies**
-   ```bash
-   cd dr-vision-ai
-   npm install
-   ```
-
-3. **Start the local development server**
-   ```bash
-   npm run dev
-   ```
-   *Your app will launch locally on `http://localhost:5173`.*
-
-## 📄 License & Compliance
-This user interface is a demonstration of medical web application architecture. Designed for HIPAA compliance logic frameworks.
-
----
-*If you find this project helpful or inspiring, feel free to drop a ⭐ on this repository!*
+   Open `http://localhost:8000` in your web browser.

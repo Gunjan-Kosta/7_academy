@@ -1,17 +1,700 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
+    <title>7 Academy | Best Coaching Institute in Baloda Bazar</title>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="description" content="7 Academy is a leading coaching institute in Baloda Bazar, Chhattisgarh, offering quality education with experienced faculty and excellent student results." />
+    <meta name="keywords" content="7 Academy, Coaching Institute, Baloda Bazar, Chhattisgarh, Tuition Classes, School Coaching" />
+    <meta name="author" content="7 Academy" />
+    <meta name="robots" content="index, follow" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dr. Vision AI | Diabetic Retinopathy Prediction</title>
+    <meta property="og:title" content="7 Academy" />
+    <meta property="og:description" content="Best Coaching Institute in Baloda Bazar" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://7academyofficial.netlify.app/" />
+    <meta property="og:image" content="/banner.jpg" />
+
+    <!-- JSON-LD Schema Markup (SEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "7 Academy",
+      "url": "https://7academyofficial.netlify.app/",
+      "logo": "https://7academyofficial.netlify.app/logo.png",
+      "description": "7 Academy is a coaching institute in Baloda Bazar, Chhattisgarh offering quality education and guidance for students.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Baloda Bazar",
+        "addressRegion": "Chhattisgarh",
+        "addressCountry": "IN"
+      }
+    }
+    </script>
+
+    <!-- Favicon & Branding -->
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    
+    <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
-    <meta name="description" content="Advanced AI-powered system for Predicting Diabetic Retinopathy severity from retinal images." />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="stylesheet" href="css/responsive.css?v=6">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library CSS for Scroll Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Notice Ticker -->
+    <div class="notice-ticker-wrapper">
+        <div class="notice-title">
+            <i class="fa-solid fa-bullhorn"></i> Important Update
+        </div>
+        <div class="ticker-content">
+            <div class="ticker-item">
+                <i class="fa-solid fa-star"></i> Admissions open for Academic Session 2026-27! Register today.
+            </div>
+            <div class="ticker-item">
+                <i class="fa-solid fa-bell"></i> New Batches starting next Monday for Classes 9, 10, and 12 (Board Prep).
+            </div>
+            <div class="ticker-item">
+                <i class="fa-solid fa-gift"></i> Scholarship Eligibility Test (7-SET) Scheduled on 12th July. Up to 100% tuition concession.
+            </div>
+            <div class="ticker-item">
+                <i class="fa-solid fa-circle-info"></i> Free counseling and demo classes available with Director Yogesh Kulhade.
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Sticky Navbar -->
+    <header class="header-area">
+        <nav class="navbar">
+            <div class="container">
+                <!-- Logo -->
+                <div class="logo-area">
+                    <a href="index.html" id="navbar-logo">
+                        <img src="images/logo.png" alt="7 Academy Logo" class="logo-img">
+                    </a>
+                </div>
+                
+                <!-- Desktop & Tablet Navigation Menu -->
+                <div class="nav-menu-wrapper" id="nav-menu">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link active">Home</a></li>
+                        <li><a href="about.html" class="nav-link">About</a></li>
+                        <li><a href="courses.html" class="nav-link">Courses</a></li>
+                        <li><a href="results.html" class="nav-link">Results</a></li>
+                        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                        <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <!-- Dark Mode Toggle Button -->
+                        <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Mode" id="theme-toggle">
+                            <i class="fa-solid fa-moon"></i>
+                            <i class="fa-solid fa-sun"></i>
+                        </button>
+                        <!-- CTA button -->
+                        <a href="contact.html" class="btn btn-primary" id="btn-navbar-cta">Apply Now</a>
+                    </div>
+                </div>
+
+                <!-- Animated Hamburger for Mobile -->
+                <button class="hamburger" aria-label="Toggle Navigation Menu" aria-expanded="false" id="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-shape hero-shape-1"></div>
+            <div class="hero-shape hero-shape-2"></div>
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="hero-tag">
+                            <i class="fa-solid fa-graduation-cap"></i> Shape Your Future
+                        </div>
+                        <h1>Shape Your Future with <br><span>7 Academy</span></h1>
+                        <div class="hero-sub">
+                            <span><i class="fa-solid fa-check"></i> Quality Education</span>
+                            <span><i class="fa-solid fa-check"></i> Experienced Faculty</span>
+                            <span><i class="fa-solid fa-check"></i> Proven Results</span>
+                            <span class="typing-text" data-words='["Class 6-12 Coaching", "Expert Faculty Team", "Weekly Progress Checks"]'></span>
+                        </div>
+                        <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 35px; font-weight: 300;">
+                            Welcome to 7 Academy, a trusted coaching institute in Baloda Bazar, Chhattisgarh. We provide quality education with experienced faculty, personalized guidance, and a supportive learning environment to help students achieve academic success.
+                        </p>
+                        <div class="hero-btns">
+                            <a href="contact.html" class="btn btn-secondary">Enroll Now <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="courses.html" class="btn btn-outline" style="color: #fff; border-color: #fff;">Explore Courses</a>
+                        </div>
+                    </div>
+                    <div class="hero-image-wrapper" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                        <div class="hero-image-bg"></div>
+                        <!-- Modern Educational Illustration / Image -->
+                        <img loading="lazy" src="images/class-reception.jpg" alt="7 Academy Entrance & Reception" class="hero-illustration" style="border-radius: var(--border-radius-md); box-shadow: var(--shadow-lg); width: 100%;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter Banner -->
+        <section class="stats-banner-container container">
+            <div class="stats-banner" data-aos="fade-up" data-aos-duration="800">
+                <div class="stats-grid">
+                    <div class="stats-card">
+                        <div class="stats-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                        <h3 class="counter-num" data-target="200" data-suffix="+">0</h3>
+                        <p>Students Mentored</p>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3 class="counter-num" data-target="85" data-suffix="%">0</h3>
+                        <p>Success Rate</p>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h3 class="counter-num" data-target="5" data-suffix="+ Years">0</h3>
+                        <p>Academic Excellence</p>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-icon"><i class="fa-solid fa-award"></i></div>
+                        <h3 class="counter-num" data-target="30" data-suffix="+">0</h3>
+                        <p>Board Merit Selections</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section Overview -->
+        <section class="section-padding" id="home-about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-img-area" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="about-img-shape"></div>
+                        <div class="about-img-frame">
+                            <img loading="lazy" src="images/class-room.jpg" alt="7 Academy Classroom Atmosphere">
+                        </div>
+                        <div class="about-img-badge">
+                            <span class="badge-num">10+</span>
+                            <span class="badge-text">Years of Trust</span>
+                        </div>
+                    </div>
+                    
+                    <div class="about-content" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                        <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+                            <span class="subtitle">Who We Are</span>
+                            <h2>Nurturing Minds, <span>Building Leaders</span></h2>
+                        </div>
+                        <h3>Welcome to 7 Academy, Baloda Bazar</h3>
+                        <p>
+                            Providing premium and result-oriented coaching programs in Baloda Bazar. Under the direct leadership of Yogesh Kulhade, we empower students to achieve board rankings and clear competitive exams with confidence.
+                        </p>
+                        <p>
+                            Founded by **Yogesh Kulhade**, 7 Academy stands as a beacon of academic rigor and student empowerment in Chhattisgarh. We prepare students for Class 6-12 board curricula and competitive foundations, combining structured concepts with periodic performance evaluation.
+                        </p>
+                        <p>
+                            Our philosophy centers around providing individual attention, ensuring no student lags behind. We break down the most complex equations and theories into simple, easy-to-understand modules.
+                        </p>
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Expert Mentors</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Interactive Classes</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Regular Mock Tests</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Personal Mentorship</span>
+                            </div>
+                        </div>
+                        <a href="about.html" class="btn btn-primary">Read More About Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="section-padding" style="background-color: var(--bg-secondary); position: relative;" id="why-choose-us">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Why Choose Us</span>
+                    <h2>Key Pillars of <span>Our Pedagogy</span></h2>
+                    <p>We provide a modern ecosystem designed for the thorough cognitive growth of our students.</p>
+                </div>
+                
+                <div class="why-grid">
+                    <div class="why-card card-glass" data-aos="fade-up" data-aos-duration="600">
+                        <div class="why-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <h3>Experienced Teachers</h3>
+                        <p>Highly qualified and passionate educators dedicated to clearing academic fundamentals.</p>
+                    </div>
+                    <div class="why-card card-glass" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+                        <div class="why-icon"><i class="fa-solid fa-street-view"></i></div>
+                        <h3>Personal Attention</h3>
+                        <p>Continuous individual counseling to evaluate performance and bridge gaps.</p>
+                    </div>
+                    <div class="why-card card-glass" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+                        <div class="why-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+                        <h3>Small Batch Size</h3>
+                        <p>Limited strength per classroom ensures active interaction and focus.</p>
+                    </div>
+                    <div class="why-card card-glass" data-aos="fade-up" data-aos-duration="600">
+                        <div class="why-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                        <h3>Weekly Tests</h3>
+                        <p>Comprehensive tests align with board formats and competitive patterns.</p>
+                    </div>
+                    <div class="why-card card-glass" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+                        <div class="why-icon"><i class="fa-solid fa-question"></i></div>
+                        <h3>Doubt Clearing Sessions</h3>
+                        <p>Special dedicated intervals to solve challenging numericals and concepts.</p>
+                    </div>
+                    <div class="why-card card-glass" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+                        <div class="why-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <h3>Affordable Fees</h3>
+                        <p>Top-tier education made accessible with standard installments and scholarships.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section Overview -->
+        <section class="section-padding" id="home-courses">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Our Programs</span>
+                    <h2>Explore <span>Coaching Programs</span></h2>
+                    <p>Choose from our specialized academic tracks designed to make you stand out.</p>
+                </div>
+                
+                <div class="course-grid">
+                    <!-- Schooling Division Card -->
+                    <div class="course-card card-glass" data-aos="fade-up" data-aos-duration="800">
+                        <div class="course-img-wrapper">
+                            <span class="course-badge">Schooling</span>
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=600&auto=format&fit=crop" alt="School Class Coaching">
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span><i class="fa-solid fa-calendar"></i> Full Year</span>
+                                <span><i class="fa-solid fa-user"></i> Nursery to Class 10</span>
+                            </div>
+                            <h3>Schooling Division</h3>
+                            <p>Conceptual classes for all subjects. Covering ICSE, CBSE, and CGBSE boards with dedicated personal attention and smart visual classrooms.</p>
+                            <div class="course-footer">
+                                <span class="course-price">Nursery - X</span>
+                                <a href="courses.html" class="btn btn-primary btn-sm">Explore Program</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Commerce Stream Card -->
+                    <div class="course-card card-glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="150">
+                        <div class="course-img-wrapper">
+                            <span class="course-badge">Commerce</span>
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop" alt="Commerce stream coaching">
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span><i class="fa-solid fa-calendar"></i> Full Year</span>
+                                <span><i class="fa-solid fa-user"></i> Class 11 & 12</span>
+                            </div>
+                            <h3>Commerce division</h3>
+                            <p>Specialized coaching for Accountancy, Economics, and Business Studies (BST). High-scoring study modules and chapter notes to ensure board merits.</p>
+                            <div class="course-footer">
+                                <span class="course-price">XI & XII</span>
+                                <a href="courses.html" class="btn btn-primary btn-sm">Explore Program</a>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <!-- Higher Education Card -->
+                    <div class="course-card card-glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                        <div class="course-img-wrapper">
+                            <span class="course-badge">College Level</span>
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=600&auto=format&fit=crop" alt="College B.Com M.Com program">
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span><i class="fa-solid fa-calendar"></i> Semesters</span>
+                                <span><i class="fa-solid fa-user"></i> B.Com & M.Com</span>
+                            </div>
+                            <h3>Higher Education</h3>
+                            <p>Comprehensive mentoring for B.Com and M.Com undergraduate/postgraduate degrees. Focus on advanced accounting, corporate law, and finance.</p>
+                            <div class="course-footer">
+                                <span class="course-price">B.Com & M.Com</span>
+                                <a href="courses.html" class="btn btn-primary btn-sm">Explore Program</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="courses.html" class="btn btn-outline">Browse All 7 Academy Courses</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admission Process Timeline Section -->
+        <section class="section-padding" style="background-color: var(--bg-secondary); position: relative;" id="admission-process">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Admissions</span>
+                    <h2>Admission <span>Process Roadmap</span></h2>
+                    <p>3 simple steps to onboard onto the success track at 7 Academy.</p>
+                </div>
+                
+                <div class="timeline-wrapper">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item" data-aos="fade-up" data-aos-duration="600">
+                        <div class="timeline-number">1</div>
+                        <div class="timeline-card-wrapper">
+                            <div class="timeline-card card-glass">
+                                <h3>Online Registration</h3>
+                                <p>Fill out the basic details in our contact/inquiry form or visit the academy in person to submit your request.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+                        <div class="timeline-number">2</div>
+                        <div class="timeline-card-wrapper">
+                            <div class="timeline-card card-glass">
+                                <h3>Academic Counseling</h3>
+                                <p>Schedule a 1-on-1 personalized profile evaluation with our expert mentors and Director Yogesh Kulhade.</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="timeline-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+                        <div class="timeline-number">3</div>
+                        <div class="timeline-card-wrapper">
+                            <div class="timeline-card card-glass">
+                                <h3>Begin Learning Journey</h3>
+                                <p>Receive your customized learning study packages, log details, library card, and start attending regular batch sessions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities Section -->
+        <section class="section-padding" id="facilities">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Infrastructure</span>
+                    <h2>Campus <span>Amenities & Facilities</span></h2>
+                    <p>Providing students with the best comfort to focus on core learning.</p>
+                </div>
+                
+                <div class="facilities-grid">
+                    <!-- Smart Classes -->
+                    <div class="facility-card card-glass" data-aos="zoom-in" data-aos-duration="600">
+                        <div class="facility-icon"><i class="fa-solid fa-chalkboard"></i></div>
+                        <div class="facility-info">
+                            <h3>Smart Classes</h3>
+                            <p>Equipped with advanced visual interactive screens to explain complex concepts graphically.</p>
+                        </div>
+                    </div>
+                    <!-- AC Classrooms -->
+                    <div class="facility-card card-glass" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="100">
+                        <div class="facility-icon"><i class="fa-solid fa-snowflake"></i></div>
+                        <div class="facility-info">
+                            <h3>AC Classrooms</h3>
+                            <p>Fully ventilated and climate-controlled classroom environments to stay comfortable year-round.</p>
+                        </div>
+                    </div>
+                    <!-- Expert Faculties -->
+                    <div class="facility-card card-glass" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="200">
+                        <div class="facility-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <div class="facility-info">
+                            <h3>Expert Faculties</h3>
+                            <p>Under the direct guidance of Director Yogesh Kulhade and Kajal Mam, focusing on concept clarity.</p>
+                        </div>
+                    </div>
+                    <!-- RO Drinking Water -->
+                    <div class="facility-card card-glass" data-aos="zoom-in" data-aos-duration="600">
+                        <div class="facility-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+                        <div class="facility-info">
+                            <h3>RO Drinking Water</h3>
+                            <p>Pure, chilled, and hygienic RO purified drinking water supply available throughout the campus.</p>
+                        </div>
+                    </div>
+                    <!-- Separate Washrooms -->
+                    <div class="facility-card card-glass" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="100">
+                        <div class="facility-icon"><i class="fa-solid fa-restroom"></i></div>
+                        <div class="facility-info">
+                            <h3>Separate Washrooms</h3>
+                            <p>Clean, hygienic, and completely separate washroom facilities for male and female students.</p>
+                        </div>
+                    </div>
+                    <!-- 7 Years Experience -->
+                    <div class="facility-card card-glass" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="200">
+                        <div class="facility-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="facility-info">
+                            <h3>7 Years Experience</h3>
+                            <p>A proven track record of student success, board merit ranks, and concept clarity since 2019.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notice Board & News Widgets Section -->
+        <section class="section-padding" style="background-color: var(--bg-secondary);" id="home-notices">
+            <div class="container">
+                <div class="notice-board-grid">
+
+                    <div class="notice-quick-info" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+                        <div class="section-header" style="text-align: left; margin-bottom: 25px;">
+                            <span class="subtitle">Admissions Open</span>
+                            <h2>Enroll Your Child Today for <span>Board Rankings</span></h2>
+                        </div>
+                        <p style="color: var(--text-muted); margin-bottom: 25px;">
+                            Don't wait until board preparation cycles overload. 7 Academy builds concept confidence from the base level. Connect with Founder **Yogesh Kulhade** to discuss personalized mentorship strategies.
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <i class="fa-solid fa-phone" style="color: var(--accent-color);"></i>
+                                <strong>Admissions: +91-93993-58658</strong>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <i class="fa-solid fa-envelope" style="color: var(--accent-color);"></i>
+                                <strong>Email: <a href="mailto:7academycoaching@gmail.com" style="color: inherit; text-decoration: underline;">7academycoaching@gmail.com</a></strong>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="btn btn-secondary">Request Call Back</a>
+                    </div>
+                    
+                    <!-- Medals Image -->
+                    <div class="medals-image-wrapper" data-aos="fade-left" data-aos-duration="800">
+                        <img src="images/academic_medals.png" alt="Academic Excellence Medals" style="width: 100%; height: auto; object-fit: contain; max-height: 400px; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.4));">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section-padding testimonials-section" id="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Feedbacks</span>
+                    <h2>Trust of <span>Parents & Students</span></h2>
+                    <p>Hear directly from those who transformed their educational paths with 7 Academy.</p>
+                </div>
+                
+                <div class="testimonials-wrapper" data-aos="fade-up" data-aos-duration="800">
+                    <div class="testimonials-track">
+                        <!-- Slide 1 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card card-glass">
+                                <i class="fa-solid fa-quote-left quote-icon"></i>
+                                <p class="testimonial-text">
+                                    "7 Academy transformed my preparation and helped me build confidence. I am deeply thankful to Kajal mam for her dedication and guidance."
+                                </p>
+                                <div class="testimonial-rating">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <div class="testimonial-author">
+                                    <div class="author-img">
+                                        <img loading="lazy" src="images/garima.png" alt="Garima Kanwar Topper">
+                                    </div>
+                                    <div class="author-info">
+                                        <h4>Garima Kanwar</h4>
+                                        <p>(95.9%)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card card-glass">
+                                <i class="fa-solid fa-quote-left quote-icon"></i>
+                                <p class="testimonial-text">
+                                    "Teachers at the academy broke down the chapter in small notes, which made revising complex subjects very easy before board exams. The study modules are exact."
+                                </p>
+                                <div class="testimonial-rating">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <div class="testimonial-author">
+                                    <div class="author-img">
+                                        <img loading="lazy" src="images/suryansh.png" alt="Suryansh Chandrakar Topper">
+                                    </div>
+                                    <div class="author-info">
+                                        <h4>Suryansh Chandrakar</h4>
+                                        <p>(95.25%)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card card-glass">
+                                <i class="fa-solid fa-quote-left quote-icon"></i>
+                                <p class="testimonial-text">
+                                    "Personal attention made all the difference. Under the mentorship of Yogesh sir, my mathematics concepts became extremely clear and my score improved drastically."
+                                </p>
+                                <div class="testimonial-rating">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <div class="testimonial-author">
+                                    <div class="author-img">
+                                        <img loading="lazy" src="images/priyanshu.png" alt="Priyanshu Kanwar Topper">
+                                    </div>
+                                    <div class="author-info">
+                                        <h4>Priyanshu Kanwar</h4>
+                                        <p>(91.4%)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Carousel Indicator Dots -->
+                    <div class="carousel-dots"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="footer-area">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Widget 1: About -->
+                <div class="footer-widget">
+                    <div class="footer-about-logo">
+                        <img src="images/logo.png" alt="7 Academy Logo" class="logo-img">
+                    </div>
+                    <p>
+                        7 Academy is Baloda Bazar's leading coaching center, founded by Yogesh Kulhade. We offer result-driven classes for school and competitive exam foundations.
+                    </p>
+                </div>
+                
+                <!-- Widget 2: Quick Links -->
+                <div class="footer-widget">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="courses.html"><i class="fa-solid fa-chevron-right"></i> Courses</a></li>
+                        <li><a href="results.html"><i class="fa-solid fa-chevron-right"></i> Student Results</a></li>
+                        <li><a href="gallery.html"><i class="fa-solid fa-chevron-right"></i> Photo Gallery</a></li>
+                        <li><a href="faculty.html"><i class="fa-solid fa-chevron-right"></i> Faculty Team</a></li>
+                    </ul>
+                </div>
+
+                <!-- Widget 3: Courses -->
+                <div class="footer-widget">
+                    <h3>Courses</h3>
+                    <ul class="footer-links">
+                        <li><a href="courses.html"><i class="fa-solid fa-chevron-right"></i> Primary Schooling (Nursery-V)</a></li>
+                        <li><a href="courses.html"><i class="fa-solid fa-chevron-right"></i> Middle School (VI-VIII)</a></li>
+                        <li><a href="courses.html"><i class="fa-solid fa-chevron-right"></i> High School Boards (IX-X)</a></li>
+                        <li><a href="courses.html"><i class="fa-solid fa-chevron-right"></i> Commerce Boards (XI-XII)</a></li>
+                        <li><a href="courses.html"><i class="fa-solid fa-chevron-right"></i> College (B.Com & M.Com)</a></li>
+                        <li><a href="courses.html"><i class="fa-solid fa-chevron-right"></i> Mathematics Special</a></li>
+                    </ul>
+                </div>
+
+                <!-- Widget 4: Contact -->
+                <div class="footer-widget">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Kulhade Complex - 1, Garden Chowk, Baloda Bazar, Chhattisgarh - 493332</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+91-93993-58658</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span><a href="mailto:7academyoffice@gmail.com" style="color: inherit; text-decoration: none;">7academyoffice@gmail.com</a></span>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 7 Academy. All Rights Reserved. Powered by Founder Yogesh Kulhade.</p>
+                <div>
+                    <a href="#">Privacy Policy</a> | 
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="quick-action-btns">
+        <!-- Back to Top Button -->
+        <a href="#" class="btn-float btn-back-to-top" aria-label="Scroll Back to Top" id="scroll-to-top">
+            <i class="fa-solid fa-chevron-up"></i>
+        </a>
+        <!-- Floating Call Button -->
+        <a href="tel:+919399358658" class="btn-float btn-call" aria-label="Call Academy Desk">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <!-- Floating WhatsApp Button -->
+        <a href="https://wa.me/919399358658?text=Hi%207%20Academy%2C%20I%20am%20interested%20in%20taking%20admissions." target="_blank" class="btn-float btn-whatsapp" aria-label="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Mobile Sticky Footer Admission Bar -->
+    <div class="sticky-admission-footer">
+        <a href="contact.html" class="btn btn-secondary">Apply for Admission Session 2026-27</a>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/main.js?v=4"></script>
+    
+    <!-- AOS Library JS for Scroll Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Initialize Scroll Animations
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
 </html>
+
