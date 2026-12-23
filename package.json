@@ -1,0 +1,29 @@
+{
+  "name": "7-academy-website",
+  "version": "1.0.0",
+  "description": "7 Academy Coaching Institute Web Application with Render PostgreSQL Database and Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.3",
+    "better-sqlite3": "^11.8.1"
+  },
+  "keywords": [
+    "coaching-institute",
+    "express",
+    "postgresql",
+    "render",
+    "admin-dashboard"
+  ],
+  "author": "7 Academy",
+  "license": "ISC"
+}
