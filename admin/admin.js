@@ -7,12 +7,20 @@
 
   const TOKEN_KEY = '7academy_admin_token';
   const USER_KEY = '7academy_admin_user';
+  const SECTION_KEY = '7academy_admin_section';
+
+  function getSavedSection() {
+    const hashSection = location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+    const stored = sessionStorage.getItem(SECTION_KEY) || '';
+    const candidate = hashSection || stored || 'dashboard';
+    return candidate;
+  }
 
   // ── State ────────────────────────────────────────────────────
   const state = {
     token: localStorage.getItem(TOKEN_KEY) || '',
     username: localStorage.getItem(USER_KEY) || 'Admin',
-    currentSection: 'dashboard',
+    currentSection: getSavedSection(),
     cache: {
       notices: [],
       courses: [],
@@ -252,7 +260,11 @@
     if (badge) {
       badge.innerHTML = `<i class="fas fa-shield-alt"></i> ${escapeHtml(state.username || 'Admin')}`;
     }
-    navigate(state.currentSection || 'dashboard');
+    const initial = SECTION_LOADERS[state.currentSection] ? state.currentSection : 'dashboard';
+    navigate(initial, { updateHash: true, replaceHash: true });
+    if (initial !== 'dashboard') {
+      refreshBadgesQuietly();
+    }
   }
 
   function handleLogout(notify = true) {
@@ -289,9 +301,19 @@
     settings: loadSettings,
   };
 
-  function navigate(section) {
+  function navigate(section, opts = {}) {
     if (!SECTION_LOADERS[section]) section = 'dashboard';
     state.currentSection = section;
+    sessionStorage.setItem(SECTION_KEY, section);
+
+    const targetHash = `#${section}`;
+    if (opts.updateHash !== false && location.hash !== targetHash) {
+      if (opts.replaceHash && window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', targetHash);
+      } else {
+        location.hash = targetHash;
+      }
+    }
 
     $$('.nav-item[data-section]').forEach((el) => {
       el.classList.toggle('active', el.dataset.section === section);
@@ -1455,6 +1477,15 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !modalOverlay.classList.contains('hidden')) {
       closeModal();
+    }
+  });
+
+  // Support browser back/forward and manual hash changes
+  window.addEventListener('hashchange', () => {
+    if (!state.token) return;
+    const next = location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+    if (next && SECTION_LOADERS[next] && next !== state.currentSection) {
+      navigate(next, { updateHash: false });
     }
   });
 
