@@ -60,6 +60,14 @@ app.get('/:file', (req, res, next) => {
   return next();
 });
 
+// Prevent browser/CDN caching on API responses so admin edits reflect immediately
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.set('Pragma', 'no-cache');
+  res.set('Expires', '0');
+  next();
+});
+
 // ─────────────────────────────────────────────────────────────
 //  PUBLIC API ROUTES — no authentication required
 // ─────────────────────────────────────────────────────────────

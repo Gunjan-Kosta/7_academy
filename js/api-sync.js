@@ -22,8 +22,14 @@
     return '';
   }
 
+  // Use same-origin API on localhost or Render; point to Render API when hosted on Netlify/other static domains.
+  const API_BASE = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname) || location.hostname.endsWith('.onrender.com')
+    ? ''
+    : 'https://seven-academy.onrender.com';
+
   async function fetchJson(url) {
-    const res = await fetch(url);
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(`${API_BASE}${url}${sep}_t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
   }
