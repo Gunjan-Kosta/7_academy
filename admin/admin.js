@@ -9,11 +9,58 @@
   const USER_KEY = '7academy_admin_user';
   const SECTION_KEY = '7academy_admin_section';
 
+  const VALID_SECTIONS = new Set([
+    'dashboard',
+    'notices',
+    'courses',
+    'faculty',
+    'results',
+    'gallery',
+    'enquiries',
+    'settings',
+  ]);
+
+  function safeStorageGet(storage, key) {
+    try {
+      return storage.getItem(key) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function safeStorageSet(storage, key, val) {
+    try {
+      storage.setItem(key, val);
+    } catch {
+      // Ignore storage quota/privacy restrictions
+    }
+  }
+
+  function safeStorageRemove(storage, key) {
+    try {
+      storage.removeItem(key);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+
   function getSavedSection() {
+    // 1. URL hash: /admin/#faculty
     const hashSection = location.hash.replace(/^#\/?/, '').trim().toLowerCase();
-    const stored = sessionStorage.getItem(SECTION_KEY) || '';
-    const candidate = hashSection || stored || 'dashboard';
-    return candidate;
+    if (VALID_SECTIONS.has(hashSection)) return hashSection;
+
+    // 2. URL path: /admin/faculty
+    const pathMatch = location.pathname.toLowerCase().match(/^\/admin\/([a-z-]+)\/?$/);
+    if (pathMatch && VALID_SECTIONS.has(pathMatch[1])) return pathMatch[1];
+
+    // 3. localStorage & sessionStorage fallback
+    const fromLocal = safeStorageGet(localStorage, SECTION_KEY).toLowerCase();
+    if (VALID_SECTIONS.has(fromLocal)) return fromLocal;
+
+    const fromSession = safeStorageGet(sessionStorage, SECTION_KEY).toLowerCase();
+    if (VALID_SECTIONS.has(fromSession)) return fromSession;
+
+    return 'dashboard';
   }
 
   // ── State ────────────────────────────────────────────────────
@@ -270,8 +317,16 @@
   function handleLogout(notify = true) {
     state.token = '';
     state.username = 'Admin';
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
+    safeStorageRemove(localStorage, TOKEN_KEY);
+    safeStorageRemove(localStorage, USER_KEY);
+    if (notify) {
+      safeStorageRemove(localStorage, SECTION_KEY);
+      safeStorageRemove(sessionStorage, SECTION_KEY);
+      state.currentSection = 'dashboard';
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', '/admin/#dashboard');
+      }
+    }
     closeModal();
     closeMobileSidebar();
     showLogin();
@@ -304,14 +359,18 @@
   function navigate(section, opts = {}) {
     if (!SECTION_LOADERS[section]) section = 'dashboard';
     state.currentSection = section;
-    sessionStorage.setItem(SECTION_KEY, section);
+    safeStorageSet(localStorage, SECTION_KEY, section);
+    safeStorageSet(sessionStorage, SECTION_KEY, section);
 
     const targetHash = `#${section}`;
-    if (opts.updateHash !== false && location.hash !== targetHash) {
-      if (opts.replaceHash && window.history && typeof window.history.replaceState === 'function') {
-        window.history.replaceState(null, '', targetHash);
-      } else {
-        location.hash = targetHash;
+    const targetUrl = `/admin/${targetHash}`;
+    if (opts.updateHash !== false) {
+      if (location.pathname !== '/admin/' || location.hash !== targetHash) {
+        if (opts.replaceHash && window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', targetUrl);
+        } else {
+          location.hash = targetHash;
+        }
       }
     }
 

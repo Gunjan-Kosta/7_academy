@@ -38,7 +38,12 @@ const PUBLIC_STATIC_OPTS = { dotfiles: 'ignore', index: false };
 app.use('/css',    express.static(path.join(__dirname, 'css'), PUBLIC_STATIC_OPTS));
 app.use('/js',     express.static(path.join(__dirname, 'js'), PUBLIC_STATIC_OPTS));
 app.use('/images', express.static(path.join(__dirname, 'images'), PUBLIC_STATIC_OPTS));
-app.use('/admin',  express.static(path.join(__dirname, 'admin'), { dotfiles: 'ignore', index: 'index.html' }));
+app.use('/admin', (req, res, next) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.set('Pragma', 'no-cache');
+  res.set('Expires', '0');
+  next();
+}, express.static(path.join(__dirname, 'admin'), { dotfiles: 'ignore', index: 'index.html' }));
 
 const PUBLIC_FILES = new Set([
   'index.html',
