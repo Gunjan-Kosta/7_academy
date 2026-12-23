@@ -27,11 +27,22 @@
     ? ''
     : 'https://seven-academy.onrender.com';
 
-  async function fetchJson(url) {
+  async function fetchJson(url, retries = 2) {
     const sep = url.includes('?') ? '&' : '?';
-    const res = await fetch(`${API_BASE}${url}${sep}_t=${Date.now()}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
+    let lastErr;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const res = await fetch(`${API_BASE}${url}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } catch (err) {
+        lastErr = err;
+        if (attempt < retries) {
+          await new Promise((r) => setTimeout(r, (attempt + 1) * 4000));
+        }
+      }
+    }
+    throw lastErr;
   }
 
   // ── Notices Ticker ───────────────────────────────────────────
